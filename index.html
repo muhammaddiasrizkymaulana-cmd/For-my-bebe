@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(180deg, #000000, #1a001a);
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.container {
+    z-index: 2;
+    padding: 20px;
+    max-width: 90%;
+}
+
+h1 {
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    min-height: 1.5em;
+}
+
+p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* Love */
+.heart {
+    position: fixed;
+    top: -10px;
+    animation: fall linear infinite;
+    color: #ff5f8a;
+    opacity: 0.8;
+    text-shadow: 0 0 8px rgba(255,95,138,0.6);
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+audio {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1 id="name"></h1>
+    <p>
+        Di antara hari-hari yang ingin cepat aku sudahi, aku justru dipertemukan
+        denganmu, lalu diam-diam aku berharap waktu berjalan lebih pelan.
+    </p>
+</div>
+<audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5f4a7c5f3b.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Efek ketik nama
+const text = "ANNISA RIFTRI CAHYANI";
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("name").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 120);
+    }
+}
+typeWriter();
+// Love jatuh + blur lembut
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+    heart.style.opacity = (0.4 + Math.random() * 0.6);
+    heart.style.filter = `blur(${Math.random() * 1.2}px)`;
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 12000);
+}
+
+setInterval(createHeart, 450);
+</script>
+
+</body>
+</html>
